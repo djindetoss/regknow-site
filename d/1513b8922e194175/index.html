@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity · RegKnow</title>
+<link rel="stylesheet" href="../../static/site.css">
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="../../index.html">RegKnow</a>
+  <nav><a href="../../index.html">Search</a><a href="../../dates.html">Key dates</a><a href="../../dashboard.html">Dashboard</a><a href="../../about.html">About</a></nav>
+</header>
+<main><article class="document">
+  <p class="eyebrow">Scientific article</p>
+  <h1>Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity</h1>
+<p class="authors">William Fedus, Barret Zoph, Noam Shazeer</p>  <dl class="facts">
+    <dt>Issuer</dt><dd>Journal of Machine Learning Research</dd>
+<dt>Published</dt><dd>2022-01-01</dd><dt>Language</dt><dd>English</dd><dt>Topics</dt><dd><span class="chip">Foundations of modern AI (architectures, training, foundation models)</span></dd><dt>Tags</dt><dd><span class="chip">must-read</span><span class="chip">must-read-foundations</span></dd><dt>DOI</dt><dd><a href="https://doi.org/10.48550/arxiv.2101.03961">10.48550/arxiv.2101.03961</a></dd><dt>Source</dt><dd><a href="https://jmlr.org/papers/v23/21-0998.html" rel="noopener">https://jmlr.org/papers/v23/21-0998.html</a></dd>    <dt>Licence</dt><dd>CC-BY</dd>
+    <dt>RegKnow ID</dt><dd><code>1513b8922e194175</code></dd>
+  </dl>
+  <h2>Abstract</h2>
+  <p>In deep learning, models typically reuse the same parameters for all inputs. Mixture of Experts (MoE) defies this and instead selects different parameters for each incoming example. The result is a sparsely-activated model -- with outrageous numbers of parameters -- but a constant computational cost. However, despite several notable successes of MoE, widespread adoption has been hindered by complexity, communication costs and training instability -- we address these with the Switch Transformer. We simplify the MoE routing algorithm and design intuitive improved models with reduced communication and computational costs. Our proposed training techniques help wrangle the instabilities and we show large sparse models may be trained, for the first time, with lower precision (bfloat16) formats. We design models based off T5-Base and T5-Large to obtain up to 7x increases in pre-training speed with the same computational resources. These improvements extend into multilingual settings where we measure gains over the mT5-Base version across all 101 languages. Finally, we advance the current scale of language models by pre-training up to trillion parameter models on the &#34;Colossal Clean Crawled Corpus&#34; and achieve a 4x speedup over the T5-XXL model.</p>
+  <section class="viewer" id="viewer" data-pdf="../../files/1513b8922e194175.pdf" data-vendor="../../vendor/pdfjs/">
+    <div class="viewer-bar">
+      <button type="button" id="prev" aria-label="Previous page">‹</button>
+      <label>Page <input id="page" type="number" min="1" value="1"> of <span id="pages">…</span></label>
+      <button type="button" id="next" aria-label="Next page">›</button>
+      <span class="spacer"></span>
+      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      <a href="../../files/1513b8922e194175.pdf" download>Download PDF</a>
+    </div>
+    <div class="canvas-wrap"><canvas id="canvas"></canvas></div>
+  </section>
+</article>
+</main>
+<script type="module" src="../../static/viewer.js"></script></body>
+</html>

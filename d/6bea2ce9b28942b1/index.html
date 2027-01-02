@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Machine learning-driven prediction of opioid and stimulant-related drug overdose fatalities in West Virginia: A proposed model · RegKnow</title>
+<link rel="stylesheet" href="../../static/site.css">
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="../../index.html">RegKnow</a>
+  <nav><a href="../../index.html">Search</a><a href="../../dates.html">Key dates</a><a href="../../dashboard.html">Dashboard</a><a href="../../about.html">About</a></nav>
+</header>
+<main><article class="document">
+  <p class="eyebrow">Scientific article</p>
+  <h1>Machine learning-driven prediction of opioid and stimulant-related drug overdose fatalities in West Virginia: A proposed model</h1>
+<p class="authors">Chisom D Eze, Ryan Hansen, Marie Abate, Gordon S Smith, Mohammad A Al-Mamun</p>  <dl class="facts">
+    <dt>Issuer</dt><dd>PLOS digital health</dd>
+<dt>Published</dt><dd>2026-12-22</dd><dt>Language</dt><dd>English</dd><dt>Topics</dt><dd><span class="chip">Secondary use</span><span class="chip">Foundations of modern AI (architectures, training, foundation models)</span></dd><dt>DOI</dt><dd><a href="https://doi.org/10.1371/journal.pdig.0001159">10.1371/journal.pdig.0001159</a></dd><dt>PMID</dt><dd><a href="https://pubmed.ncbi.nlm.nih.gov/43227171/">43227171</a></dd><dt>Source</dt><dd><a href="https://pubmed.ncbi.nlm.nih.gov/43227171/" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/43227171/</a></dd>    <dt>Licence</dt><dd>CC-BY</dd>
+    <dt>RegKnow ID</dt><dd><code>6bea2ce9b28942b1</code></dd>
+  </dl>
+  <h2>Abstract</h2>
+  <p>Fentanyl and stimulants co-involved deaths increased from 0.6-32.3% of all U.S. overdose deaths (2010 - 2021) but declined from 2023 to 2024. Given the dynamic nature of overdose fatalities and the delayed Centers for Disease Control and Prevention&#39;s provisional death reports, advanced methods are needed for optimized trend monitoring and healthcare system readiness. We developed and compared traditional and machine learning (ML)-based time series prediction models for forecasting opioid and stimulant-involved death rates and detecting structural breaks in overdose death pattern. The West Virginia (WV) Forensic Research Data (2015-2024) were used for this study. Decedents with any opioid or any stimulant-involved death were identified and categorized into opioid-only, stimulant-only, and opioid and stimulant co-involved deaths. Monthly death rate per 100,000 was calculated for each cohort. Autoregressive Integrated Moving Average (ARIMA), Random Forest (RF), and Extreme Gradient Boosting (XGBoost) variant models (differenced, non-differenced, and blended) models were trained on 80% of each cohort&#39;s time-ordered data. An iterative forecasting of the 20% testing data was conducted. Model performance on the test prediction was evaluated and compared using calculated metrics including root mean square error (RMSE), R2, mean absolute error (MAE), and mean absolute percentage error (MAPE). Of 11,848 cases identified, 4,657 co-involved both substances. The non-differenced XGBoost model outperformed for opioid and stimulant co-involved death rate (R2 = 0.97, RMSE = 0.20, MAE = 0.14, MAPE = 6.38%) and stimulant-only (R2 = 0.81, RMSE = 0.08, MAE = 0.06, MAPE = 7.15%) death rate prediction. The differenced XGBoost model performed best for opioid-only death rate prediction (R2 = 0.96, RMSE = 0.13, MAE = 0.11, MAPE = 12.36%). The non-differenced XGBoost model detected and predicted trend reversal in opioid and stimulant overdose fatality rates. Machine learning models, particularly, the XGBoost variants outperformed other models for predicting death rates across the cohorts, detected trend reversal, and can be important tools for overdose death monitoring and informing proactive public health interventions planning and resource allocation.</p>
+  <h2>Text</h2>
+  <section id="s0" class="text-unit">
+<h3>Abstract</h3>    <p>AbstractFentanyl and stimulants co-involved deaths increased from 0.6-32.3% of all U.S. overdose deaths (2010 – 2021) but declined from 2023 to 2024. Given the dynamic nature of overdose fatalities and the delayed Centers for Disease Control and Prevention’s provisional death reports, advanced methods are needed for optimized trend monitoring and healthcare system readiness. We developed and compared traditional and machine learning (ML)-based time series prediction models for forecasting opioid and stimulant-involved death rates and detecting structural breaks in overdose death pattern. The West Virginia (WV) Forensic Research Data (2015–2024) were used for this study. Decedents with any opioid or any stimulant-involved death were identified and categorized into opioid-only, stimulant-only, and opioid and stimulant co-involved deaths. Monthly death rate per 100,000 was calculated for each cohort. Autoregressive Integrated Moving Average (ARIMA), Random Forest (RF), and Extreme Gradient Boosting (XGBoost) variant models (differenced, non-differenced, and blended) models were trained on 80% of each cohort’s time-ordered data. An iterative forecasting of the 20% testing data was conducted. Model performance on the test prediction was evaluated and compared using calculated metrics including root mean square error (RMSE), R2, mean absolute error (MAE), and mean absolute percentage error (MAPE). Of 11,848 cases identified, 4,657 co-involved both substances. The non-differenced XGBoost model outperformed for opioid and stimulant co-involved death rate (R2 = 0.97, RMSE = 0.20, MAE = 0.14, MAPE = 6.38%) and stimulant-only (R2 = 0.81, RMSE = 0.08, MAE = 0.06, MAPE = 7.15%) death rate prediction. The differenced XGBoost model performed best for opioid-only death rate prediction (R2 = 0.96, RMSE = 0.13, MAE = 0.11, MAPE = 12.36%). The non-differenced XGBoost model detected and predicted trend reversal in opioid and stimulant overdose fatality rates. Machine learning models, particularly, the XGBoost variants outperformed other models for predicting death rates across the cohorts, detected trend reversal, and can be important tools for overdose death monitoring and informing proactive public health interventions planning and resource allocation.</p>
+  </section>
+  <section id="s1" class="text-unit">
+<h3>Introduction</h3>    <p>Synthetic opioid abuse, especially involving illegally manufactured fentanyl (IMF), became prominent in the United States in 2013 [1]. From 2013 to 2019, synthetic opioid-involved fatality rates increased by 1,040%, and the psychostimulant-involved death rates increased by 317% [1]. Between 2010 and 2021, fentanyl and stimulant-involved fatalities rose nationally from 0.6% to 32.3% of all overdose deaths [2]. In 2021, in West Virginia (WV), 76% of all drug overdose deaths involved fentanyl and fentanyl analogs, an 18% increase from 2017, with methamphetamine-involved deaths accounting for 52.2% of all drug overdose deaths [3]. However, from 2023 to 2024, drug overdose death rates involving synthetic opioids (excluding methadone), cocaine, and psychostimulants have decreased by 35.6%, 26.7%, and 19.8%, respectively [4].
+
+Faced with a dynamic trend in opioid and stimulant co-involved fatality rates, the importance of proactive surveillance for early warning and hotspot detection, monitoring trends, assessing the performance of interventions, justifying everchanging funding decisions, and preparing the healthcare system cannot be overemphasized. The Centers for Disease Control and Prevention (CDC) has focused on trend monitoring, identifying severely affected areas, supporting state and local authorities and healthcare systems, and increasing public awareness to encourage safer individual drug-related choices [5]. CDC final fatality reports are delayed by 2 years but they provide Provisional Drug Overdose Death Counts based on reported and predicted death counts, but with a 4 – 6 months lag in reporting [6]. Advanced methods are needed to produce overdose drug death estimates for early detection of misuse trends, evaluating intervention success or impact of funding changes, informing public awareness, preparing the healthcare system for emergencies and addiction services, and evidence-based policy making.
+
+Generally, time series forecasting incorporates trends, seasonality, and cyclic patterns from past data collected over time to predict future values of a given outcome. Statistical methods such as Autoregressive Integrated Moving Average (ARIMA) have been widely used for time series analysis. Using proxy data from sources including the National Syndromic Surveillance Program and the National Forensic Laboratory Information System, Sumner et al. compared the weekly U.S. opioid overdose death count predictions from a least absolute shrinkage and selection operator (LASSO) regression model to a seasonal ARIMA (SARIMA) model [7]. While the LASSO model made predictions with an error of 1.0% for the first year and -1.1% for the second year, the SARIMA model overestimated the weekly death counts by 32.8% the first year, then improved in the second year with a 4.1% error [7]. Another study fitted an ARIMA model for estimates of U.S. overdose deaths from February 2016 to March 2020, then used the model to generate forecasts for the remaining 43 weeks in the latter year [8]. Predictions by their model only differed by 12% from actual overdose deaths within that timeframe. Machine learning (ML) techniques such as Random Forest (RF) have been repurposed for forecasting drug overdose fatalities. Allen et al. outlined a practical and implementation-based framework for evaluating two different predictive models, Gaussian Process (GP) and RF, for predicting drug overdose death counts in Rhode Island [9]. Relative to the GP model, RF predicted 10.2 – 36.4% of overdose deaths at different state-wide implementation capacities [9]. With advances in predictive analytics, many newer and existing methods, including Extreme Gradient Boosting (XGBoost), long short-term memory, can be repurposed and evaluated for drug overdose death forecasting. These methods have the potential for developing even more accurate and precise models to optimize forecasts that can be used for surveillance, developing, and evaluating interventions, and allocating resources.
+
+This work aimed to develop and compare the predictive performances of ML (RF and XGBoost) to a standard statistical (ARIMA) model for forecasting monthly fatality rates at the state level for opioid-only, stimulant-only, and opioid and stimulant co-involved deaths and assess their ability to detect potential changes in the overdose fatality trajectory. The best performing model will be determined to provide reference information for opioid and stimulant-associated deaths.</p>
+  </section>
+  <section id="s2" class="text-unit">
+<h3>Results › Population characteristics</h3>    <p>From 2015 to 2024, 4,545 total opioid-only deaths occurred in WV (Table 1), with most deaths in 2016 (13.05%). A total of 1,618 stimulant-only deaths were recorded within the same timeframe. Of the 1,618 cases, 13.29% occurred in 2019. A total of 4,657 opioid and stimulant co-involved deaths were recorded from 2015 to 2024, with 16.38% of the deaths occurring in 2021.</p>
+  </section>
+  <section id="s3" class="text-unit">
+<h3>Results › Time series plots for opioid, stimulant, and opioid and stimulant death rates</h3>    <p>The imputed monthly opioid-only death rate per 100,000 in WV had a fluctuating increasing and decreasing trend across the years studied (S1 Fig), showing non-stationarity, which implies that the death rate changed over time. The opioid-only death rates showed an upward spike (4.92 per 100,000) in 2020 which coincides with the beginning of the COVID-19 pandemic, then dipped sharply before going through a gradual decline. However, there was no obvious seasonality observed in the time series plot. Imputing the spike in 2020, reduced the value’s deviation from the series’ mean. Stimulant-only death rate depicted an obvious upward trend from 2015 to 2019 (S2 Fig). The trajectory was inconsistent, with substantial short-term fluctuation across the months. Although the death rate after 2019 remained elevated above the pre-2019 values, the upward trend became less pronounced with continued volatility marked by several spikes and dips.
+
+Opioid and stimulant co-involved death rates had a generally upward trend over the years with a marked mean shift in 2020 and a peak (5.78 per 100,000) in 2021 (S3 Fig). Following the mean shift in 2020, the upward trend was less pronounced with monthly fluctuations. Adjusting the level shift, sustained the trend and reduced the variance of the death rate values from the mean. All these time series showed non-stationarity (Fig 1, Fig 4, and Fig 7), which was also evident through the gradually declining ACF plot and a PACF plot that dropped sharply (S4 Fig, S5 Fig, S6 Fig, S7 Fig, and S8 Fig). This was confirmed by an ADF test (p ≥ 0.05).</p>
+  </section>
+  <section id="s4" class="text-unit">
+<h3>Results › Model performances on opioid-only death rates</h3>    <p>Both opioid-only ARIMA models detected and predicted trends in the data but underperformed in capturing the definite peaks and drops in the data points (Fig 1, S14 Fig). Both models performed similarly indicated by the test performance metrics (Table 2, R2 = 0.61, RMSE = 0.41, MAE = 0.32, MAPE = 30.50% vs 30.60%). The models had a moderate predictive power (R2 = 0.61). All autoregressive coefficients of the models’ residuals were randomly distributed around the control line, which is equivalent to white noise and confirms the models’ validity (S16 Fig, S17 Fig). There was obvious variability between RF fitted and actual opioid-only death rate values in the train window (Fig 2). The RF model underestimated most of the death rate values but predicted the trend in the test window with more alignment towards the last 6 months. The model performance was weak (Table 2, R2 = 0.18), with a moderate average deviation between actual and predicted values (RMSE = 0.56, MAE = 0.48), and a 32.01% prediction difference from actual values. The differenced XGBoost model had the highest predictive power (Table 2, R2 = 0.96), more closely aligned test predictions for opioid-only death rate (Fig 3), and the lowest error metrics (RMSE = 0.13, MAE = 0.11, MAPE = 12.36%).</p>
+  </section>
+  <section id="s5" class="text-unit">
+<h3>Results › Model performances on stimulant-only death rates</h3>    <p>The ARIMA (0,1,1) model captured the overall trend in the data but underperformed at making point predictions of the values (Fig 4). Model predictive ability was low (R2 = -0.44), although error metrics were not exceedingly high (Table 2, RMSE = 0.25, MAE = 0.19, MAPE = 22.0%). Residuals were randomly distributed (S18 Fig). Visually, the RF model often overestimated peaks and underestimated drops in stimulant-only death rates during training (Fig 5), although it was able to capture the trends in the test period. The model performed poorly with a low R2 (-8.33) and a considerable deviation (Table 2, MAPE = 61.26%) between actual and predicted values. The non-differenced XGBoost model had the highest predictive power (R2 = 0.81), with the most closely aligned fitted and predicted values (Fig 6), and the least variation between actual and predicted values (RMSE = 0.08).</p>
+  </section>
+  <section id="s6" class="text-unit">
+<h3>Results › Model performances on opioid and stimulant co-involved death rates</h3>    <p>The ARIMA models captured the trend but there was visible variation between the fitted, forecasted, and actual values (Fig 7, S15 Fig). Both models exhibited moderate to strong predictive power, (Table 2, R2 = 0.71 and 0.63), prediction error (RMSE = 0.62 MAE = 0.52, MAPE = 25.30%) were consistently lower for the model trained on the non-imputed death rate values. All residuals were randomly distributed (S19 Fig, S20 Fig). Although most values were overestimated, the RF model appeared to learn and replicate the trends in opioid and stimulant co-involved death rates (Fig 8) with a weak predictive power (R2 = -0.04) and a wide gap (MAPE = 63.34%) between the predicted and actual values. The non-differenced XGBoost model fitted the train data more closely (Fig 9) and had the highest R2 value (0.97) and the least variation (RMSE = 0.20) between actual and predicted values for the test predictions.</p>
+  </section>
+  <section id="s7" class="text-unit">
+<h3>Results › Model comparison</h3>    <p>The differenced XGBoost model (R2 = 0.96) had better predictive power than ARIMA and RF in predicting opioid-only death rates, with the lowest error values (Table 2). Similarly, the non-differenced XGBoost model performed better than ARIMA and RF models for predicting stimulant-only death rates (R2 = 0.81, RMSE = 0.08, MAE = 0.06, MAPE = 7.15%). For opioid and stimulant co-involved death rates, the non-differenced XGBoost model had the highest predictive power (R2 = 0.97) and operated with lesser error (RMSE = 0.20) compared to other models.</p>
+  </section>
+  <section id="s8" class="text-unit">
+<h3>Discussion</h3>    <p>In prior years, concerns over rising opioid and stimulant overdose-related fatalities in the U.S. have been complicated by simultaneous misuse and abuse of both substances over time [2,10]. Co-use of opioids and stimulants have been associated with more than twice the risk of fatal overdose compared to using opioids only [11]. With the highest drug overdose mortality rate (81.9 per 100,000 persons) in the country in 2023 [12], WV had struggled with high rates of opioid and stimulant-related overdose deaths [3]. However, the U.S has experienced a trend reversal in opioid- and stimulant-involved overdose fatalities from 2023 to 2024 [4]. The continuously evolving drug overdose fatality landscape in the U.S. necessitates the development of high-accuracy and precision surveillance and decision/policy support tools for predicting overdose fatality before its occurrence. Consequently, the predictions made can guide design and scaling of harm reduction interventions across the state, allocating resources and preparing health systems for overdose responses, and evaluating the impact of changing statewide efforts to control drug overdose mortality. Our findings revealed a continuous rise in WV monthly opioid and stimulant co-involved death rates with a peak in 2021 and a subsequent reduction in fatality rate from 2023. Stimulant-only death rate was highly variable, although the overall trend showed a continuous rise in fatality rate. In contrast, opioid-only death rates experienced a continual reduction except for a spike in 2020 followed by a gradual decline in fatality rate. Our comparative modeling of forecasting techniques to determine a suitable and best model for overdose death forecasting demonstrated relatively beneficial applicability of the ARIMA and RF models for predicting monthly overdose deaths involving opioids and stimulants alone or concomitantly. However, the XGBoost models compared to the other models, showed potential for even more accurate predictions, with the non-differenced model performing best for stimulant-only (R2 = 0.81) and opioid and stimulant co-involved (R2 = 0.97) death rates, while the differenced model showed superiority for opioid-only death rate forecasts (R2 = 0.96). Furthermore, the non-differenced XGBoost model also demonstrated an ability for identifying and predicting structural breaks and changes in opioid and stimulant co-involved overdose death pattern between 2023 and 2024. This ability enhances its potential as a predictive tool for the continually changing overdose death situation in WV. These models exhibited comparatively better performance as useful techniques for drug overdose death surveillance and decision-making support.
+
+The ARIMA model has an inherent ability to capture time dependence, the ability to model autocorrelational and seasonality components, and perform optimally with small datasets [13,14]. Conversely, ARIMA struggles with capturing complex non-linear relationships, possesses limited built-in regularization ability to limit variance in predictions, and mostly performs best for short-term forecasts of univariate time series with clear patterns [15]. In the opioid-only cohort, the ARIMA model underperformed compared to the differenced and blended XGBoost models which might be attributable to the relatively weak autocorrelation depicted by a rapid decay of the lagged values in the ACF plot (S4 Fig, S5 Fig). Other factors impacting the ARIMA models’ performances may be related to the absence of strong seasonality, non-linear patterns in the data, and a limited built-in regularization technique.
+
+RF models can incorporate an unlimited number of external variables to make predictions without statistical constraints [16]. It is suitable for complex multivariate scenarios with non-linear relationships and non-parametric data with no distribution assumptions, is capable of handling errors, and performs optimally on large datasets [16,17]. However, RF models are computationally intensive and performance can be impacted by sample size [18,19]. Predictive performance of an RF model is often limited in datasets with a strong temporal order since RFs treat observations independently and thus can completely miss causal or correlational dependencies [20]. Performance of RF across the cohorts in our study was highly variable. The R2 values of the RF models were poor, showing reasonably low forecasting ability, although RMSE, MAE or MAPE values were not exceptionally high. The poor performance may have resulted from the randomness in building multiple trees without correcting errors in past trees, time independence of predictions, and the inability to capture a strong temporal order. The relatively small number of data points could also be implicated in the RF models’ poor performance.
+
+The shortcomings of RF are often ameliorated in XGBoost. The XGBoost model possesses automatic hyperparameter tuning and advanced L1 and L2 regularization features to prevent overfitting, and it can make predictions with greater accuracy and predictive power [21]. Although XGBoost can be data intensive, its sequential learning approach enables it to also work with small datasets [21]. In this study, these traits could account for the better performance of the non-differenced XGBoost model for the stimulant-only and opioid and stimulant co-involved death rate predictions. Developing different XGBoost models per cohort also introduced some interesting application perspectives. The differenced model makes short-term patterns more consistent and easier to model, and the model responds quickly to recent shifts in the data, capturing immediate trends and fluctuations. The differenced model also reduced the impact of level shifts. Since differencing removes non-stationarity, the model has improved short-term accuracy and might be suitable for short-term risk-assessment and predictions. However, it tends to accumulate errors when reverted to the original scale, is highly volatile, and can miss persistent long-term trends. In our study, the differenced model captured sudden fluctuations in the stimulant-only death rates (Fig 6) but often overestimated the values.
+
+The non-differenced model holds the original scale and trend information and could capture slow-moving, persistent trends which might make it suitable for long-term predictions. Error compounding is avoided, and the forecasts are more stable with narrower confidence intervals less prone to explosive growth. The model often excelled at predicting the actual level of the series instead of mere directional changes. Considering the stimulant-only and opioid and stimulant co-involved death cohorts, the non-differenced model had superior performance and the visualization (Fig 6 and Fig 9) showed that the forecast tracked the actual values more accurately. We anticipate that the non-differenced model may be useful for long-term forecasting and planning when there is a relatively consistent pattern over time and when identifying the overall underlying trend is preferred rather than focusing on short-term fluctuations. The blended model features a short-term responsiveness of differencing and the long-term stability of non-differencing which aids in mitigating extreme predictions and volatility. The fitted and forecasted values of the blended XGBoost model for opioid-only, stimulant-only, and opioid and stimulant co-involved deaths often fell between the differenced and non-differenced models. Hence, the blended model functioned with a balance between short-term responsiveness and long-term stability to optimize forecasts. Consequently, the model might be most useful for making highly responsive yet stable overdose death forecasts. Going by the theoretical basis of the mechanism for each XGBoost variant model, we suspect that each model’s mechanism may influence its forecasting performance across different prediction time horizons. Nevertheless, our study did not explicitly measure and compare model performance across short- and long-term forecasting horizons. Consequently, each model’s relative suitability for different forecasting horizons warrants further investigation.
+
+Our findings build on other analyses of the relative performance and usefulness of ARIMA, RF, and XGBoost models in predicting public health outcomes, but applied here to model drug overdose mortality rates. The machine learning models utilized in this study introduced innovative predictive approaches, expanding the methodological toolkit for drug overdose death surveillance. The ability to predict future increases and decreases in drug overdose fatalities with greater accuracy can provide overdose death rate estimates that can be referenced during planning and any changes in allocation of resources for overdose death prevention. Our work can enhance the accuracy and reliability of overdose fatality rate forecasts, especially when traditional statistical methods fall short.
+
+To the best of our knowledge, this is the first state-level single- and polysubstance-focused forecasting study to employ both statistical and machine learning models to distinctly forecast opioid and stimulant-involved overdose fatality rates using real-world data. Our comparative evaluation offers a robust view of each model’s forecasting capabilities for overdose deaths and highlights their strengths and limitations. Our study also describes each time series and provides a scalable group of models to handle different natured time series data. For example, opioids, stimulants, or their co-involvement may exhibit varying temporal patterns, reflecting differences in mortality trends and fluctuations over time across substance categories. Three different XGBoost models were developed in this study that may be useful for short-term surveillance of overdose fatalities or long-term forecasting for planning and resource allocation purposes. The purpose of the forecasting, whether for amplifying short-term trend fluctuations for early signal detection, capturing the original scale and long-term trend information or both, will determine the appropriate model to use. Importantly, the machine learning models can be updated and retrained on new data, adapting the approach to changing overdose death patterns.
+
+Database size poses a considerable limitation to the performance of the developed models. RF and XGBoost are data-intensive and perform optimally with larger datasets. However, our data had 120 data points which may have been insufficient to learn temporal patterns in the time series data. Although ARIMA can perform relatively well with few datapoints, more data are often required to detect and learn detailed seasonal and temporal patterns. Therefore, the models’ performances may have been limited by the data size. Unlike ARIMA, RF and XGBoost are often more difficult to interpret, possibly limiting their transparency for public health decision-makers. The overdose deaths trends had a non-linear pattern which deviated from the linearity assumption of the ARIMA model, which probably impacted the performance of ARIMA in this study. Since the models were trained on WV data from a specific timeline, they may not generalize adequately to other states or regions and time frames without retraining and calibration. Furthermore, the models were trained and tested on aggregate West Virginia opioid and stimulant-involved overdose fatality data. Hence, model performance may vary across geographic and demographic subgroups within or outside the state due to possible differences in overdose risk, overdose fatality trend, access to care, and drug supply chain. Therefore, it might be necessary to retrain and recalibrate the models with data from these geographic and demographic subgroups when the decision-making is subgroup-focused. Additionally, the forecasts only identify patterns but do not establish causal relationship, which restricts their use for identifying the root causes of changes in overdose death rates for specific substances. Nevertheless, drug overdose fatality in the U.S. is a highly dynamic phenomenon with current CDC provisional overdose death count overall and for WV from 2024 onwards depicting a decline, which represents a structural break in the upward trend from prior years [22]. Such structural trend breaks may impact the predictive validity of model trained on data from prior years, so it is crucial to constantly retrain these models as new overdose fatality data emerges. In addition, we restricted the analysis to data from 2015 to 2024 to capture complete opioid and stimulant overdose fatalities within the studied years and the trend reversal from 2023 to 2024.
+
+In conclusion, machine learning models such as non-differenced XGBoost model performed best for predicting single substance and polysubstance (stimulant-only and opioid and stimulant co-involved) death rates. In addition, the non-differenced XGBoost model also identified and predicted the trend reversal in opioid and stimulant co-involved overdose fatality rates between 2023 and 2024. The differenced XGBoost model had the best predictive performance for opioid-only death rates. Meanwhile, the blended XGBoost models had good predictive performance for each overdose death type. These machine learning models offer valuable tools for forecasting and monitoring drug overdose deaths, including detecting potential trend reversals in overdose fatality, which can provide insight for timely resource allocation and the design and implementation of targeted interventions. However, the optimal model to use might vary based on the attributes of the substances involved. Although opioid and stimulant co-involved overdose fatality is often viewed through the lenses of illicit polysubstance use, it is worth considering that recreational co-use of both substances may stem from co-prescription of opioids and stimulants for conditions including pain management and attention-deficit/hyperactivity disorder, respectively. Hence, effective public health policy interventions on the issue warrant due consideration of the impact of this substance exposure pathway on the occurrence of overdose fatality. As a result, future studies should examine the role of opioid and stimulant prescription rates as predictors of their related fatality rates while incorporating more years of data and integrating the role of illegal drugs. Such study could leverage information available in the forensic research database on whether opioids and stimulants implicated in overdose deaths were prescribed or non-prescribed. The developed ML models from this study can also be applied to investigate trends for newly emerging substances of abuse such as xylazine and other substance analogs. Other studies can investigate the performance of deep learning models in overdose fatality forecasting to assess whether they provide better predictive value compared to other machine learning and traditional models.</p>
+  </section>
+  <section id="s9" class="text-unit">
+<h3>Materials and methods › Data acquisition and preparation</h3>    <p>West Virginia drug overdose death data from 2015 to 2024 were obtained from the forensic research data (FRD). Data was assessed from January 01, 2015, to December 31, 2024. The FRD was developed through a collaboration with the West Virginia Office of the Chief Medical Examiner (WVOCME) to compile drug-related death information in the state [23]. Case entries in the FRD contain demographic information (e.g., age, sex, county, and zip code of residence), date of death, manner of death, identified drugs, drug involvement, drug count, and whether prescriptions were present for controlled substances involved in the death [23]. Information in the FRD is compiled from multiple sources, which include death certificates, autopsy reports, medical records, external examination, investigator reports, police reports, toxicology reports, and the WV Controlled Substances Monitoring Program (WVCSMP) [23]. Since the individual records are de-identified, this study was deemed exempt from Institutional Review Board (IRB) approval by the West Virginia University IRB.
+
+All opioid and stimulant-involved deaths were included. Non-opioid and non-stimulant-associated cases were excluded. From the identified cases, three different cohorts were formed: opioid-only, stimulant-only, and opioid and stimulant co-involved fatalities. The opioid-only cohort included decedents with any opioid (see S1 Table) and no stimulant involved death, the stimulant-only cohort included those with any stimulant and no opioid involved death, and the opioid and stimulant co-involved death cohort included decedents who had at least one opioid and one stimulant involved in their death. For each cohort, the number of cases in each month for a particular year was obtained, and the monthly death rates per 100,000 were calculated, with the number of cases per month divided by West Virginia’s population for that year [24,25], then multiplied by 100,000. A time series plot with 120 data points was generated using the death rates of each cohort.</p>
+  </section>
+  <section id="s10" class="text-unit">
+<h3>Materials and methods › Autoregressive integrated moving average model</h3>    <p>Autoregressive Integrated Moving Average Model (ARIMA) is a statistical model with a time-dependent structure, designed for time series analyses, leveraging its built-in components for detecting trend and seasonal data patterns [13]. The ARIMA model is depicted as ARIMA (p,d,q), where p is the order of autoregression, d is the degree of differencing, and q is the moving average term [26].
+
+ARIMA requires stationarity of the time series data. An Augmented Dickey-Fuller (ADF) test was conducted on the monthly death rate data for each cohort to test for non-stationarity. A p-value &gt; 0.05 confirmed non-stationarity for each cohort except the opioid and stimulant co-involved death cohort with imputed values for the level shift. First-order differencing was applied to the death rates as appropriate to make them stationary. A repeat ADF test on the differenced data confirmed stationarity (p &lt; 0.05). Each cohort’s data was split into 80% training and 20% test sets with sustained time ordering. The p and q terms for the ARIMA models were determined based on the partial autocorrelation function (PACF) and autocorrelation function (ACF) plots (S9 Fig, S10 Fig, S11 Fig, S12 Fig, and S13 Fig), respectively, of the differenced death rates for the respective cohorts. The ACF plots the dependence of a specific observation of a variable and its previous values at different time points [27]. PACF measures the direct correlation between an observation and past values without the influence of the correlation of intermediate values [27]. To ensure appropriate model selection, different ARIMA models (ARIMA (0,1,1), (1,1,1), (2,1,1), and (3,1,1)) were compared for each cohort, and the model with the least Akaike Information Criterion (AIC) was chosen. Thus, ARIMA (0,1,1) was selected for opioid-only and stimulant-only, while ARIMA (3,1,1) was selected for the opioid and stimulant co-involved death cohort. An ARIMA model was trained on the training set and then utilized to predict the test data. A residual test was conducted to assess if the model adequately captured all relevant information from the time series, confirmed by a homogenous pattern in the residual plot. To account for the impact of spike/pulse or level shift on the fit and forecasting ability of an ARIMA model, two distinct ARIMA models were each developed for opioid-only and opioid and stimulant co-involved death rates. The first model utilized the calculated death rate data for each cohort. In the second model, the opioid death rate spike in 2020 was imputed with the mean of the values before and after the spike. The level shift in opioid and stimulant co-involved death rate (2020 – 2023) was imputed by subtracting the difference of the mean before and after the shift from values within the level shift.</p>
+  </section>
+  <section id="s11" class="text-unit">
+<h3>Materials and methods › Random forest model</h3>    <p>The RF model is a machine learning ensemble technique that functions by constructing multiple, internally validated decision trees from a training dataset before aggregating them to make a prediction [28]. Model feature engineering, including lags, rolling statistics, and momentum features, was conducted to represent temporal relationships necessary for forecasting. First-order differencing was done to address non-stationarity in the death rates of each cohort. Six temporal lag features (Lag1 – Lag6) were created from the death rate data of each cohort to enable capturing of direct autocorrelation data patterns. Three- and six-month rolling means were calculated to smooth short-term fluctuations to reveal quarterly trends and to capture medium-term trends spanning half-year periods, respectively. Momentum features, including first-order differencing (Differencing 1), deviation from 3-month average (Differencing 3), and percentage change relative to previous values (Differencing percent), were determined. The momentum features were necessary to measure immediate acceleration or deceleration in death rates, identify anomalies from recent trends, and highlight proportional shifts independent of absolute values, respectively. Calendar features (month, quarter, and year) were also considered as possible predictors. Next, the top five [5] features of the model were selected, often including differencing 3, differencing 1, differencing percent, three-month rolling mean, six-month rolling mean, lag 1, lag 2, lag 3, and lag 5, based on node purity importance ─ a measure of the tree classification confidence [29]. Afterward, the model was configured with 500 trees, node size = 5, and full variable importance tracking. The data for each cohort were split into an 80% training set and a 20% test set while preserving time ordering. A recursive multi-step forecasting where each prediction becomes an input for future steps was conducted to predict the test set values. The 95% confidence intervals were derived using the forestError package in R or standard error approximation.</p>
+  </section>
+  <section id="s12" class="text-unit">
+<h3>Materials and methods › Extreme gradient boosting model</h3>    <p>XGBoost is a tree-based model with a sequential tree-building approach to minimize prediction errors [21]. New trees are built while correcting for errors made by a combination of the previous trees [21]. The XGBoost model was manually feature engineered for time series forecasting to enable it to learn complex temporal patterns through sequential optimization.
+
+Three different XGBoost models (differenced, non-differenced, and blended) were developed for each cohort. In the blended model, a weighted ensemble containing 40% of the differenced and 60% of the non-differenced models was created. Lag values, rolling means, and the momentum features were derived, and the top five features were selected, similar to the RF models. The data were split into an 80% training set and a 20% test set with time ordering. Bayesian optimization was applied to tune eta, max_depth, and min_child_weight parameters. Early stopping with 20-round patience was implemented to avoid overfitting. Recursive multi-step forecasting was also used to predict monthly death rates for the test duration. 95% prediction confidence intervals were generated via bootstrapping residuals for each model.</p>
+  </section>
+  <section id="s13" class="text-unit">
+<h3>Materials and methods › Statistical analysis and model comparison</h3>    <p>R2, root mean square error (RMSE), mean absolute error (MAE), and mean absolute percentage error (MAPE) were computed for the test predictions for each ARIMA, RF, and XGBoost model. Model performance on test predictions for each cohort was compared using these parameters. The R2 value is critical in determining the extent of the total variation in the time series attributable to each model, with a higher value signifying a good model fit [30]. On the other hand, RMSE estimates the magnitude of variation between actual values of a time series and the predicted values by a model; hence, lower values are preferred [30]. Additionally, MAE presents the average of the absolute values of forecast error, while MAPE measures how much a time series differs from its model-predicted values as a percentage [30].
+
+All data preparation steps were conducted using R programming version 4.5.3. The forecasting steps were conducted on R programming using the tseries, forecast, xgboost, randomForest, forestError, and parBayesianOptimization packages [31–36].</p>
+  </section>
+  <section id="s14" class="text-unit">
+<h3>Supporting information</h3>    <p>(DOCX)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)</p>
+  </section>
+  <section id="s15" class="text-unit">
+<h3>Data Availability</h3>    <p>Aggregate death rate data and R code used in model development and evaluation are available in the Mendeley Data Repository at this link: https://data.mendeley.com/datasets/k2wvbk5yn2/1.</p>
+  </section>
+  <section id="s16" class="text-unit">
+<h3>Funding Statement</h3>    <p>The author(s) received no specific funding for this work.</p>
+  </section>
+  <section id="s17" class="text-unit">
+<h3>Associated Data</h3>    <p>(DOCX)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)</p>
+  </section>
+  <section id="s18" class="text-unit">
+<h3>Associated Data › Supplementary Materials</h3>    <p>(DOCX)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)
+
+(TIF)</p>
+  </section>
+  <section id="s19" class="text-unit">
+<h3>Associated Data › Data Availability Statement</h3>    <p>Aggregate death rate data and R code used in model development and evaluation are available in the Mendeley Data Repository at this link: https://data.mendeley.com/datasets/k2wvbk5yn2/1.</p>
+  </section>
+</article>
+</main>
+</body>
+</html>
